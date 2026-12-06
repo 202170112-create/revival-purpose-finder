@@ -19,7 +19,7 @@ export type OwnerNotificationRecord = Legacy.OwnerNotificationRecord;
 export type ServerAuditLogRecord = Legacy.ServerAuditLogRecord;
 export type ServerAuditAction = Legacy.ServerAuditAction;
 export const APPROVED_COMPANY_MANAGER_EMAIL = 'ebraheemadel@gmail.com';
-export const APPROVED_HR_STAFF_EMAIL = 'mohammedf@gmail.com';
+export const APPROVED_HR_STAFF_EMAIL = 'mohammed@gmail.com';
 export const MAIN_COMPANY_ID = 'comp-nukhba';
 export const GENERAL_APPLICATION_JOB_ID = 'job-general-nukhba';
 type Tables = Database['public']['Tables'];
@@ -171,7 +171,7 @@ export async function getAuthenticatedWorkspaceSnapshot(identity: AuthenticatedI
     client.from('audit_logs').select('*').eq('company_id',cid).order('created_at',{ascending:false}).limit(canPerformAction(member.role,'view_audit_log') ? 200 : 0).throwOnError(),
     client.from('company_memberships').select('*').eq('company_id',cid).limit(200).throwOnError(),
     client.from('profiles').select('*').order('created_at').limit(500).throwOnError(),
-    client.from('pending_email_roles').select('*').eq('company_id',cid).limit(200).throwOnError(),
+    client.from('staff_email_roles').select('*').eq('company_id',cid).limit(200).throwOnError(),
   ]);
   const formatted = (companies ?? []).map(c => ({ ...companyDto(c), jobTemplates: (jobs.data ?? []).filter(j => j.company_id === c.id).map(jobDto) }));
   const signed = (path: string) => `/api/resumes/download?token=${encodeURIComponent(createSignedResumeToken({ userId: identity.userId, companyId: cid, storagePath: path }))}`;

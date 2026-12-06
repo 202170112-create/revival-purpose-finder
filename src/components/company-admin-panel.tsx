@@ -347,7 +347,7 @@ export function CompanyAdminPanel({
                 إدارة أعضاء الشركة وصلاحياتهم (خادمياً)
               </h3>
               <p className="text-xs text-muted-foreground">
-                تُحفظ الأدوار في جدول منفصل على الخادم ولا تُخزن مطلقاً على المتصفح.
+                أضف بريد موظف الـ HR أو مدير الشركة هنا. يحصل على الصلاحية عند دخوله عبر Google بنفس البريد، وأي بريد آخر يُعامل كمتقدم. اختر «متقدم» لإلغاء صلاحية بريد.
               </p>
             </div>
           </div>
@@ -375,9 +375,6 @@ export function CompanyAdminPanel({
                   className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
                 >
                   <option value="hr_admin">{WORKSPACE_ROLE_META.hr_admin.shortLabel}</option>
-                  <option value="hiring_manager">
-                    {WORKSPACE_ROLE_META.hiring_manager.shortLabel}
-                  </option>
                   <option value="system_admin">
                     {WORKSPACE_ROLE_META.system_admin.shortLabel}
                   </option>
@@ -418,7 +415,7 @@ export function CompanyAdminPanel({
           {pendingMembers.length > 0 && (
             <div className="border-t pt-3 space-y-2">
               <p className="text-xs font-semibold text-muted-foreground">
-                صلاحيات مفعّلة بانتظار أول تسجيل دخول ({pendingMembers.length.toLocaleString("ar")}):
+                البريد الإلكتروني المعتمد للإدارة والـ HR ({pendingMembers.length.toLocaleString("ar")}):
               </p>
               <ul className="divide-y text-xs">
                 {pendingMembers.map((pending) => (

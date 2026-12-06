@@ -33,3 +33,5 @@ use the editor.
 - Preserve the target TanStack bootstrap and pinned framework versions when importing source so routing and hosting remain compatible.
 - Keep production hiring data and access decisions in Lovable Cloud; memory-only stores may be used solely by isolated tests because workers are stateless.
 - Preserve public applicant and recovery URLs during migration because existing links may be in use.
+- Staff (admin/HR) roles come only from `public.staff_email_roles`, applied server-side in `reconcile_verified_identity` on each load and only for Google-verified accounts without a password identity, because email sign-ups are auto-confirmed and can't prove mailbox ownership.
+- The home route must render nothing staff-only until the workspace snapshot has loaded, so applicants never see the dashboard.

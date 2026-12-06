@@ -174,22 +174,6 @@ export function GoogleAuthGate({
     }
   };
 
-  const activateExistingAccount = async () => {
-    clearErrors();
-    const cleanEmail = email.trim().toLowerCase();
-    if (!cleanEmail) { setError("أدخل بريدك الإلكتروني أولاً."); return; }
-    setLoading("activate");
-    try {
-      const { error } = await supabase.auth.signInWithOtp({
-        email: cleanEmail,
-        options: { emailRedirectTo: `${window.location.origin}/auth/reset`, shouldCreateUser: true },
-      });
-      if (error) throw error;
-      setNotice("أرسلنا رابط التحقق إلى بريدك الإلكتروني. افتحه لتعيين كلمة مرور جديدة واستعادة بيانات حسابك.");
-    } catch { setError("تعذّر إرسال رابط التحقق. حاول لاحقاً."); }
-    finally { setLoading(null); }
-  };
-
   const submitEmail = async (event: FormEvent) => {
     event.preventDefault();
     if (cooldownSeconds > 0) return;
@@ -445,9 +429,6 @@ export function GoogleAuthGate({
                 : cooldownSeconds > 0
                   ? `يرجى الانتظار (${cooldownSeconds} ثانية)...`
                   : "متابعة / دخول"}
-            </Button>
-            <Button type="button" variant="link" className="w-full" disabled={loading !== null} onClick={() => void activateExistingAccount()}>
-              تفعيل حساب موجود وتعيين كلمة مرور جديدة
             </Button>
           </form>
         </section>

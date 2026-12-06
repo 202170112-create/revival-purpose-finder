@@ -1104,8 +1104,11 @@ function Index() {
     );
   }
 
+  if (!workspaceSnapshot) {
+    return <WorkspaceLoadingScreen />;
+  }
+
   if (
-    workspaceSnapshot &&
     (!workspaceSnapshot.hasCompanyMembership ||
       workspaceSnapshot.role === "candidate" ||
       workspaceSnapshot.role === "viewer" ||
