@@ -30,6 +30,19 @@ function extractRawErrorMessage(err: unknown): string {
   return String(err);
 }
 
+const EMAIL_DOMAIN_TYPOS: Record<string, string> = {
+  "gmial.com": "gmail.com", "gmal.com": "gmail.com", "gamil.com": "gmail.com", "gmil.com": "gmail.com",
+  "gmail.co": "gmail.com", "gmail.con": "gmail.com", "gmaill.com": "gmail.com", "gnail.com": "gmail.com",
+  "hotmial.com": "hotmail.com", "hotmal.com": "hotmail.com", "yaho.com": "yahoo.com", "outlok.com": "outlook.com",
+};
+
+export function suggestEmailFix(email: string): string | null {
+  const [local, domain] = email.trim().toLowerCase().split("@");
+  if (!local || !domain) return null;
+  const fixed = EMAIL_DOMAIN_TYPOS[domain];
+  return fixed ? `${local}@${fixed}` : null;
+}
+
 function translateUnifiedEmailAuthError(raw: string): {
   message: string;
   cooldownSeconds?: number;
@@ -61,6 +74,14 @@ function translateUnifiedEmailAuthError(raw: string): {
     return {
       message:
         "يرجى تأكيد بريدك الإلكتروني أولاً عبر رابط التفعيل المرسل إليك، ثم أعد تسجيل الدخول.",
+    };
+  }
+
+  if (/STAFF_GOOGLE_REQUIRED|database error saving new user/i.test(raw)) {
+    return {
+      message:
+        "هذا البريد مخصص للإدارة أو الـ HR. ادخل أول مرة عبر «تسجيل الدخول عبر Google»، ثم عيّن كلمة مرور من داخل لوحة التحكم.",
+      hideRaw: true,
     };
   }
 
@@ -181,6 +202,13 @@ export function GoogleAuthGate({
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail) {
       setError("يرجى إدخال البريد الإلكتروني.");
+      return;
+    }
+
+    const suggestion = suggestEmailFix(cleanEmail);
+    if (suggestion) {
+      setError(`هل تقصد ${suggestion}؟ صحّح البريد ثم أعد المحاولة.`);
+      setRawError(null);
       return;
     }
 
@@ -363,6 +391,15 @@ export function GoogleAuthGate({
                   autoComplete="email"
                 />
               </div>
+              {suggestEmailFix(email) && (
+                <button
+                  type="button"
+                  className="text-xs text-primary underline"
+                  onClick={() => setEmail(suggestEmailFix(email) ?? email)}
+                >
+                  هل تقصد {suggestEmailFix(email)}؟
+                </button>
+              )}
             </div>
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">

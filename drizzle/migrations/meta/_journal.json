@@ -29,6 +29,13 @@
       "when": 1796583083100,
       "tag": "0003_staff_email_roles",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796583954059,
+      "tag": "0004_staff_password_login",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,7 @@ import { useEffect, useState, type ChangeEvent } from "react";
 import { nanoid } from "nanoid";
 import { toast } from "sonner";
 import { GoogleAuthGate } from "@/components/google-auth-gate";
+import { StaffPasswordCard } from "@/components/staff-password-card";
 import { CvScreeningForm } from "@/components/landing/cv-screening-form";
 import { CvScreeningResults } from "@/components/landing/cv-screening-results";
 import { LandingHeader } from "@/components/landing/landing-header";
@@ -1181,6 +1182,8 @@ function Index() {
         onSelectModule={setActiveModule}
         onSignOut={() => void handleWorkspaceSignOut()}
       />
+
+      <StaffPasswordCard />
 
       <div className="mx-auto max-w-5xl space-y-8 px-5 -mt-6" hidden={activeModule !== "cv"}>
         <CvScreeningForm
