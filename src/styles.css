@@ -10,6 +10,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
+@custom-variant ltr (&:where([dir="ltr"], [dir="ltr"] *));
 
 /*
  * Design system definition.
@@ -37,6 +39,10 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif;
+  --font-brand: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif;
+  --color-success: var(--success);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -73,26 +79,29 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --radius: 0.9rem;
+  --background: oklch(0.975 0.008 85);
+  --foreground: oklch(0.24 0.03 175);
+  --card: oklch(0.995 0.004 85);
+  --card-foreground: oklch(0.24 0.03 175);
+  --popover: oklch(0.995 0.004 85);
+  --popover-foreground: oklch(0.24 0.03 175);
+  --primary: oklch(0.42 0.08 172);
+  --primary-foreground: oklch(0.98 0.01 85);
+  --secondary: oklch(0.93 0.025 85);
+  --secondary-foreground: oklch(0.3 0.04 175);
+  --muted: oklch(0.94 0.012 85);
+  --muted-foreground: oklch(0.5 0.025 175);
+  --accent: oklch(0.78 0.12 75);
+  --accent-foreground: oklch(0.25 0.04 60);
+  --success: oklch(0.55 0.12 155);
+  --destructive: oklch(0.56 0.2 27);
+  --destructive-foreground: oklch(0.98 0.01 85);
+  --border: oklch(0.89 0.015 85);
+  --input: oklch(0.89 0.015 85);
+  --ring: oklch(0.42 0.08 172);
+  --gradient-hero: linear-gradient(135deg, oklch(0.36 0.07 175), oklch(0.46 0.09 165));
+  --shadow-soft: 0 12px 32px -16px color-mix(in oklab, var(--primary) 35%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -145,12 +154,65 @@
 }
 
 @layer base {
+  html {
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
   * {
     border-color: var(--color-border);
   }
 
   body {
+    direction: rtl;
+    text-align: start;
+    overflow-x: hidden;
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.75;
+    letter-spacing: normal;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    line-height: 1.45;
+    letter-spacing: normal;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+    letter-spacing: normal;
   }
 }
+
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+}
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+:root {
+  --google-background: oklch(1 0 0);
+  --google-foreground: oklch(0.239 0 0);
+  --google-border: oklch(0.566 0.005 159);
+  --google-hover: oklch(0.961 0 0);
+}
+.google-sign-in {
+  background: var(--google-background);
+  color: var(--google-foreground);
+  border: 1px solid var(--google-border);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  gap: 10px;
+}
+.google-sign-in:hover { background: var(--google-hover); }

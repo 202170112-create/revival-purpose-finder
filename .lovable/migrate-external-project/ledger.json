@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "uploaded code archive",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "schema",
+    "source": "uploaded code archive",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "records",
+    "source": "uploaded code archive",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request CSV/JSON exports after preview"
+  },
+  {
+    "capability": "auth identities",
+    "source": "uploaded code archive",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request original user IDs and verified emails"
+  },
+  {
+    "capability": "authorization",
+    "source": "uploaded code archive",
+    "outcome": "preserve",
+    "status": "migrated",
+    "next_action": "none"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "uploaded code archive",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Request existing uploaded resume files"
+  },
+  {
+    "capability": "external providers",
+    "source": "uploaded code archive",
+    "outcome": "preserve",
+    "status": "migrated",
+    "next_action": "none"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "uploaded code archive",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "callbacks",
+    "source": "uploaded code archive",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Preserve auth callback and recovery paths"
+  },
+  {
+    "capability": "webhooks",
+    "source": "uploaded code archive",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect call sites for provider webhooks"
+  },
+  {
+    "capability": "schedules",
+    "source": "uploaded code archive",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect existing schedule targets"
+  },
+  {
+    "capability": "secrets",
+    "source": "uploaded code archive",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Check managed AI access; no source runtime credential needed"
+  },
+  {
+    "capability": "cutover",
+    "source": "uploaded code archive",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Publish after verification; reconnect any external callers"
+  },
+  {
+    "capability": "verification",
+    "source": "uploaded code archive",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Run source tests and authenticated browser flows"
+  }
+]

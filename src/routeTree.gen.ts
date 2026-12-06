@@ -10,33 +10,184 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedRecordsRouteImport } from './routes/_authenticated/records'
+import { Route as ApiOnboardingChatRouteImport } from './routes/api/onboarding-chat'
+import { Route as ApplyJobIdRouteImport } from './routes/apply.$jobId'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as AuthResetRouteImport } from './routes/auth.reset'
+import { Route as ApiPublicApplyRouteImport } from './routes/api/public.apply'
+import { Route as ApiPublicCaptchaRouteImport } from './routes/api/public.captcha'
+import { Route as ApiResumesDownloadRouteImport } from './routes/api/resumes.download'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRecordsRoute = AuthenticatedRecordsRouteImport.update({
+  id: '/records',
+  path: '/records',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiOnboardingChatRoute = ApiOnboardingChatRouteImport.update({
+  id: '/api/onboarding-chat',
+  path: '/api/onboarding-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApplyJobIdRoute = ApplyJobIdRouteImport.update({
+  id: '/apply/$jobId',
+  path: '/apply/$jobId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/callback',
+  path: '/callback',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthResetRoute = AuthResetRouteImport.update({
+  id: '/reset',
+  path: '/reset',
+  getParentRoute: () => AuthRoute,
+} as any)
+const ApiPublicApplyRoute = ApiPublicApplyRouteImport.update({
+  id: '/api/public/apply',
+  path: '/api/public/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCaptchaRoute = ApiPublicCaptchaRouteImport.update({
+  id: '/api/public/captcha',
+  path: '/api/public/captcha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiResumesDownloadRoute = ApiResumesDownloadRouteImport.update({
+  id: '/api/resumes/download',
+  path: '/api/resumes/download',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRouteWithChildren
+  '/profile': typeof AuthenticatedProfileRoute
+  '/records': typeof AuthenticatedRecordsRoute
+  '/api/onboarding-chat': typeof ApiOnboardingChatRoute
+  '/apply/$jobId': typeof ApplyJobIdRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/auth/reset': typeof AuthResetRoute
+  '/api/public/apply': typeof ApiPublicApplyRoute
+  '/api/public/captcha': typeof ApiPublicCaptchaRoute
+  '/api/resumes/download': typeof ApiResumesDownloadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRouteWithChildren
+  '/profile': typeof AuthenticatedProfileRoute
+  '/records': typeof AuthenticatedRecordsRoute
+  '/api/onboarding-chat': typeof ApiOnboardingChatRoute
+  '/apply/$jobId': typeof ApplyJobIdRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/auth/reset': typeof AuthResetRoute
+  '/api/public/apply': typeof ApiPublicApplyRoute
+  '/api/public/captcha': typeof ApiPublicCaptchaRoute
+  '/api/resumes/download': typeof ApiResumesDownloadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRouteWithChildren
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/records': typeof AuthenticatedRecordsRoute
+  '/api/onboarding-chat': typeof ApiOnboardingChatRoute
+  '/apply/$jobId': typeof ApplyJobIdRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/auth/reset': typeof AuthResetRoute
+  '/api/public/apply': typeof ApiPublicApplyRoute
+  '/api/public/captcha': typeof ApiPublicCaptchaRoute
+  '/api/resumes/download': typeof ApiResumesDownloadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/auth'
+    | '/profile'
+    | '/records'
+    | '/api/onboarding-chat'
+    | '/apply/$jobId'
+    | '/auth/callback'
+    | '/auth/reset'
+    | '/api/public/apply'
+    | '/api/public/captcha'
+    | '/api/resumes/download'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/auth'
+    | '/profile'
+    | '/records'
+    | '/api/onboarding-chat'
+    | '/apply/$jobId'
+    | '/auth/callback'
+    | '/auth/reset'
+    | '/api/public/apply'
+    | '/api/public/captcha'
+    | '/api/resumes/download'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/admin'
+    | '/auth'
+    | '/_authenticated/profile'
+    | '/_authenticated/records'
+    | '/api/onboarding-chat'
+    | '/apply/$jobId'
+    | '/auth/callback'
+    | '/auth/reset'
+    | '/api/public/apply'
+    | '/api/public/captcha'
+    | '/api/resumes/download'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AdminRoute: typeof AdminRoute
+  AuthRoute: typeof AuthRouteWithChildren
+  ApiOnboardingChatRoute: typeof ApiOnboardingChatRoute
+  ApplyJobIdRoute: typeof ApplyJobIdRoute
+  ApiPublicApplyRoute: typeof ApiPublicApplyRoute
+  ApiPublicCaptchaRoute: typeof ApiPublicCaptchaRoute
+  ApiResumesDownloadRoute: typeof ApiResumesDownloadRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +199,128 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/records': {
+      id: '/_authenticated/records'
+      path: '/records'
+      fullPath: '/records'
+      preLoaderRoute: typeof AuthenticatedRecordsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/onboarding-chat': {
+      id: '/api/onboarding-chat'
+      path: '/api/onboarding-chat'
+      fullPath: '/api/onboarding-chat'
+      preLoaderRoute: typeof ApiOnboardingChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apply/$jobId': {
+      id: '/apply/$jobId'
+      path: '/apply/$jobId'
+      fullPath: '/apply/$jobId'
+      preLoaderRoute: typeof ApplyJobIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/auth/reset': {
+      id: '/auth/reset'
+      path: '/reset'
+      fullPath: '/auth/reset'
+      preLoaderRoute: typeof AuthResetRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/api/public/apply': {
+      id: '/api/public/apply'
+      path: '/api/public/apply'
+      fullPath: '/api/public/apply'
+      preLoaderRoute: typeof ApiPublicApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/captcha': {
+      id: '/api/public/captcha'
+      path: '/api/public/captcha'
+      fullPath: '/api/public/captcha'
+      preLoaderRoute: typeof ApiPublicCaptchaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/resumes/download': {
+      id: '/api/resumes/download'
+      path: '/api/resumes/download'
+      fullPath: '/api/resumes/download'
+      preLoaderRoute: typeof ApiResumesDownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedRecordsRoute: typeof AuthenticatedRecordsRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedRecordsRoute: AuthenticatedRecordsRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface AuthRouteChildren {
+  AuthCallbackRoute: typeof AuthCallbackRoute
+  AuthResetRoute: typeof AuthResetRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthCallbackRoute: AuthCallbackRoute,
+  AuthResetRoute: AuthResetRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AdminRoute: AdminRoute,
+  AuthRoute: AuthRouteWithChildren,
+  ApiOnboardingChatRoute: ApiOnboardingChatRoute,
+  ApplyJobIdRoute: ApplyJobIdRoute,
+  ApiPublicApplyRoute: ApiPublicApplyRoute,
+  ApiPublicCaptchaRoute: ApiPublicCaptchaRoute,
+  ApiResumesDownloadRoute: ApiResumesDownloadRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796582590576,
+      "tag": "0000_import_nukhba_hiring_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796582622134,
+      "tag": "0001_nukhba_verified_identity_and_public_jobs",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796582650354,
+      "tag": "0002_nukhba_atomic_hiring_actions",
+      "breakpoints": true
+    }
+  ]
+}

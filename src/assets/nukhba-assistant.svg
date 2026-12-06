@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">شعار مساعد نخبة</title>
+  <rect width="64" height="64" rx="18" fill="oklch(0.42 0.08 172)"/>
+  <path d="M14 19c7-2 13 0 18 4 5-4 11-6 18-4v27c-7-2-13 0-18 4-5-4-11-6-18-4V19Z" fill="none" stroke="oklch(0.98 0.01 85)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M32 24v25M23 34l5 5 12-12" fill="none" stroke="oklch(0.98 0.01 85)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

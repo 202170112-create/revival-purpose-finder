@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported application
+- Preserve the target TanStack bootstrap and pinned framework versions when importing source so routing and hosting remain compatible.
+- Keep production hiring data and access decisions in Lovable Cloud; memory-only stores may be used solely by isolated tests because workers are stateless.
+- Preserve public applicant and recovery URLs during migration because existing links may be in use.
