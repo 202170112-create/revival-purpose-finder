@@ -622,6 +622,7 @@ export type Database = {
       }
       staff_email_roles: {
         Row: {
+          allow_password_signup: boolean
           company_id: string
           created_at: string
           email: string
@@ -629,12 +630,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          allow_password_signup?: boolean
           company_id?: string
           created_at?: string
           email: string
           role: Database["public"]["Enums"]["app_role"]
         }
         Update: {
+          allow_password_signup?: boolean
           company_id?: string
           created_at?: string
           email?: string

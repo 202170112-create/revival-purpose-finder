@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { setStaffPasswordAction } from "@/lib/workspace-security.functions";
 import { Building2, CheckCircle2, Plus, Save, ShieldCheck, Trash2, UserCog } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -67,6 +69,8 @@ export function CompanyAdminPanel({
   const [targetEmail, setTargetEmail] = useState("");
   const [targetRole, setTargetRole] = useState<WorkspaceRole>("hr_admin");
   const [assigningRole, setAssigningRole] = useState(false);
+  const [initialPassword, setInitialPassword] = useState("");
+  const setStaffPassword = useServerFn(setStaffPasswordAction);
 
   if (!activeCompany) return null;
 
@@ -123,13 +127,24 @@ export function CompanyAdminPanel({
     if (assigningRole) return;
     const cleanEmail = targetEmail.trim().toLowerCase();
     if (!cleanEmail || !cleanEmail.includes("@")) {
-      toast.error("أدخل بريداً إلكترونياً صحيحاً لحساب Google الخاص بالعضو.");
+      toast.error("أدخل بريداً إلكترونياً صحيحاً للعضو.");
       return;
     }
     setAssigningRole(true);
     try {
+      if (initialPassword && initialPassword.length < 8) {
+        toast.error("كلمة المرور المبدئية يجب أن تكون 8 أحرف على الأقل.");
+        return;
+      }
       const res = await onAssignMemberRole({ targetEmail: cleanEmail, targetRole });
+      if (initialPassword && targetRole !== "candidate") {
+        await setStaffPassword({
+          data: { companyId: activeCompanyId, targetEmail: cleanEmail, password: initialPassword },
+        });
+        toast.success(`تم تعيين كلمة مرور مبدئية للبريد ${cleanEmail}`);
+      }
       setTargetEmail("");
+      setInitialPassword("");
       toast.success(
         res.status === "assigned"
           ? `تم تعيين دور «${WORKSPACE_ROLE_META[targetRole].shortLabel}» للمستخدم ${cleanEmail}`
@@ -347,7 +362,7 @@ export function CompanyAdminPanel({
                 إدارة أعضاء الشركة وصلاحياتهم (خادمياً)
               </h3>
               <p className="text-xs text-muted-foreground">
-                أضف بريد موظف الـ HR أو مدير الشركة هنا. يحصل على الصلاحية عند دخوله عبر Google بنفس البريد، وأي بريد آخر يُعامل كمتقدم. اختر «متقدم» لإلغاء صلاحية بريد.
+                أضف بريد موظف الـ HR أو مدير الشركة هنا. يحصل على الصلاحية عند دخوله بهذا البريد (بكلمة المرور أو عبر Google)، وأي بريد آخر يُعامل كمتقدم. اختر «متقدم» لإلغاء صلاحية بريد.
               </p>
             </div>
           </div>
@@ -355,7 +370,7 @@ export function CompanyAdminPanel({
           <form onSubmit={(e) => void handleAssignRoleSubmit(e)} className="space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="member-email-input">البريد الإلكتروني (Google)</Label>
+                <Label htmlFor="member-email-input">البريد الإلكتروني</Label>
                 <Input
                   id="member-email-input"
                   type="email"
@@ -380,6 +395,21 @@ export function CompanyAdminPanel({
                   </option>
                   <option value="candidate">{WORKSPACE_ROLE_META.candidate.shortLabel}</option>
                 </select>
+              </div>
+              <div className="space-y-1.5 sm:col-span-2">
+                <Label htmlFor="member-initial-password">كلمة مرور مبدئية (اختياري)</Label>
+                <Input
+                  id="member-initial-password"
+                  type="password"
+                  dir="ltr"
+                  value={initialPassword}
+                  onChange={(e) => setInitialPassword(e.target.value)}
+                  autoComplete="new-password"
+                  minLength={8}
+                />
+                <p className="text-xs text-muted-foreground">
+                  تُنشئ حساب الموظف بهذه الكلمة (أو تستبدلها إن كان الحساب موجوداً) ليدخل بالبريد وكلمة المرور.
+                </p>
               </div>
             </div>
             <Button type="submit" disabled={assigningRole || actorRole !== "system_admin"}>

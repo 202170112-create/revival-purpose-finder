@@ -80,7 +80,7 @@ function translateUnifiedEmailAuthError(raw: string): {
   if (/STAFF_GOOGLE_REQUIRED|database error saving new user/i.test(raw)) {
     return {
       message:
-        "هذا البريد مخصص للإدارة أو الـ HR. ادخل أول مرة عبر «تسجيل الدخول عبر Google»، ثم عيّن كلمة مرور من داخل لوحة التحكم.",
+        "هذا البريد مخصص للإدارة أو الـ HR. ادخل عبر «تسجيل الدخول عبر Google»، أو اطلب من مدير الشركة تعيين كلمة مرور مبدئية لك.",
       hideRaw: true,
     };
   }

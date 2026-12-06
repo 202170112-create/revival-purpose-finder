@@ -343,3 +343,19 @@ export async function verifyAndReadPrivateResumeAsync(params: Params<'verifyAndR
   await supabaseAdmin.from('audit_logs').insert({id:crypto.randomUUID(),company_id:p.companyId,actor_user_id:requester,actor_name:'عضو مصرح',actor_role:'staff',action:'view',target_label:p.storagePath,details:'فتح ملف سيرة ذاتية عبر رابط موقّع مؤقت'}).throwOnError();
   return {fileName:p.storagePath.split('/').pop()??'resume.pdf',mimeType:data.type||'application/octet-stream',bytes:new Uint8Array(await data.arrayBuffer())};
 }
+export async function setStaffPasswordServer(params: { identity: AuthenticatedIdentity; companyId: string; targetEmail: string; password: string }) {
+  const { admin } = await privilegedAdmin(params.identity, params.companyId);
+  const email = params.targetEmail.trim().toLowerCase();
+  const { data: staff } = await admin.from('staff_email_roles').select('email').eq('email', email).maybeSingle().throwOnError();
+  if (!staff) throw new Error('أضف هذا البريد أولاً كمدير أو HR ثم عيّن كلمة المرور.');
+  const { data: existing } = await admin.from('profiles').select('id').ilike('email', email).maybeSingle().throwOnError();
+  if (existing) {
+    const { error } = await admin.auth.admin.updateUserById(existing.id, { password: params.password });
+    if (error) throw new Error('تعذّر تحديث كلمة المرور.');
+    return { status: 'updated' as const };
+  }
+  await admin.from('staff_email_roles').update({ allow_password_signup: true }).eq('email', email).throwOnError();
+  const { error } = await admin.auth.admin.createUser({ email, password: params.password, email_confirm: true });
+  if (error) { await admin.from('staff_email_roles').update({ allow_password_signup: false }).eq('email', email); throw new Error('تعذّر إنشاء الحساب.'); }
+  return { status: 'created' as const };
+}

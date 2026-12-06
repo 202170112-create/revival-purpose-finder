@@ -35,4 +35,4 @@ use the editor.
 - Preserve public applicant and recovery URLs during migration because existing links may be in use.
 - Staff (admin/HR) roles come only from `public.staff_email_roles`, applied server-side in `reconcile_verified_identity` on each load.
 - The home route must render nothing staff-only until the workspace snapshot has loaded, so applicants never see the dashboard.
-- Staff emails get roles on any sign-in method once the account has a matching Google identity; a BEFORE INSERT trigger on auth.users blocks password sign-ups for staff emails, so the first account must come from Google (proves mailbox ownership) and passwords are set afterwards in-app.
+- Staff emails get roles on every sign-in method (password or Google). A BEFORE INSERT trigger on auth.users blocks self password sign-ups for staff emails unless `staff_email_roles.allow_password_signup` is set (one-shot, set only by the admin's initial-password server fn), because email sign-ups are auto-confirmed and can't prove mailbox ownership.

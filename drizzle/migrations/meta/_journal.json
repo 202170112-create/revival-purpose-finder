@@ -36,6 +36,13 @@
       "when": 1796583954059,
       "tag": "0004_staff_password_login",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796584452603,
+      "tag": "0005_staff_roles_any_signin",
+      "breakpoints": true
     }
   ]
 }

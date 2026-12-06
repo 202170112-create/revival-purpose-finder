@@ -458,3 +458,23 @@ export const submitCandidateCvAction = createServerFn({ method: "POST" })
       fileBytes: bytes,
     });
   });
+
+export const setStaffPasswordAction = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) =>
+    z
+      .object({
+        companyId: z.string().min(1),
+        targetEmail: z.string().trim().email(),
+        password: z.string().min(8).max(72),
+      })
+      .parse(input),
+  )
+  .handler(async ({ data, context }) => {
+    const store = await import("@/lib/security-store.server");
+    const identity = extractIdentity(
+      context.userId,
+      context.claims as unknown as Record<string, unknown>,
+    );
+    return store.setStaffPasswordServer({ identity, ...data });
+  });
